@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чек-лист боссов DS2</title>
+<meta name="description" content="Dark Souls II: Scholar of the First Sin — все 41 босс (с DLC): как выглядит, ближайший костёр в русской локализации, путь до тумана и видео-пробежки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f2ece1;
+  --bg-glow: #f8f2e7;
+  --surface: #fbf8f2;
+  --surface-2: #f1e9dc;
+  --border: #ddd0bb;
+  --border-strong: #c9b89c;
+  --text: #2a231b;
+  --muted: #6e6253;
+  --accent: #b3541b;
+  --accent-ink: #fff8f0;
+  --accent-soft: rgba(179, 84, 27, .10);
+  --gold: #7a5c14;
+  --gold-soft: rgba(122, 92, 20, .12);
+  --warn: #a23b26;
+  --warn-soft: rgba(162, 59, 38, .08);
+  --link: #9a4512;
+  --frame: #0d0b09;
+  --shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 20px rgba(60, 40, 20, .06);
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0c0a;
+    --bg-glow: #1a130c;
+    --surface: #161310;
+    --surface-2: #1e1914;
+    --border: #2f271e;
+    --border-strong: #463a2c;
+    --text: #ece3d4;
+    --muted: #a5978a;
+    --accent: #e98b3a;
+    --accent-ink: #1b1007;
+    --accent-soft: rgba(233, 139, 58, .13);
+    --gold: #d8b25a;
+    --gold-soft: rgba(216, 178, 90, .12);
+    --warn: #ef8a6f;
+    --warn-soft: rgba(239, 138, 111, .09);
+    --link: #f2a660;
+    --frame: #070605;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0c0a;
+  --bg-glow: #1a130c;
+  --surface: #161310;
+  --surface-2: #1e1914;
+  --border: #2f271e;
+  --border-strong: #463a2c;
+  --text: #ece3d4;
+  --muted: #a5978a;
+  --accent: #e98b3a;
+  --accent-ink: #1b1007;
+  --accent-soft: rgba(233, 139, 58, .13);
+  --gold: #d8b25a;
+  --gold-soft: rgba(216, 178, 90, .12);
+  --warn: #ef8a6f;
+  --warn-soft: rgba(239, 138, 111, .09);
+  --link: #f2a660;
+  --frame: #070605;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 50% -200px, var(--bg-glow), transparent 70%), var(--bg);
+  background-color: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 var(--body);
+  min-height: 100vh;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+b { font-weight: 650; }
+svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- header ---------- */
+.hero { padding: 40px 0 18px; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.hero h1 { font: 700 clamp(2.2rem, 6vw, 3.4rem)/1.02 var(--display); margin: 10px 0 8px; letter-spacing: .005em; }
+.hero p.sub { margin: 0; color: var(--muted); max-width: 64ch; }
+
+/* ---------- sticky bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.bar .wrap { padding-top: 12px; padding-bottom: 12px; display: grid; gap: 10px; }
+.progress-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.progress-count { font: 700 1.35rem/1 var(--display); }
+.progress-count .num { color: var(--accent); }
+.progress-split { color: var(--muted); font-size: .85rem; }
+.meter { height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.meter > span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #a8401a, var(--accent), #f0b35c); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.seg button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 600 .85rem/1 var(--body); padding: 9px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); }
+.chip { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); border-radius: 10px; padding: 8px 11px; font: 600 .85rem/1 var(--body); cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--text); background: var(--accent-soft); }
+.chip .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; display: inline-grid; place-items: center; }
+.chip[aria-pressed="true"] .box { background: var(--accent); border-color: var(--accent); }
+.chip[aria-pressed="true"] .box::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--accent-ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.search { flex: 1 1 180px; min-width: 150px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); padding: 0 10px; color: var(--muted); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 500 .9rem/1 var(--body); padding: 9px 0; }
+.icon-btn { appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); border-radius: 10px; width: 36px; height: 36px; display: inline-grid; place-items: center; cursor: pointer; }
+.icon-btn:hover, .chip:hover, .seg button:hover { color: var(--text); }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- warnings ---------- */
+.callout { margin: 22px 0 8px; border: 1px solid var(--border); border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 12px; padding: 4px 16px; }
+.callout summary { cursor: pointer; list-style: none; padding: 10px 0; font: 700 1.15rem/1.2 var(--display); display: flex; align-items: center; gap: 8px; color: var(--text); }
+.callout summary::-webkit-details-marker { display: none; }
+.callout summary .chev { margin-left: auto; transition: transform .2s; color: var(--muted); }
+.callout[open] summary .chev { transform: rotate(180deg); }
+.callout ul { margin: 0 0 12px; padding-left: 20px; }
+.callout li { margin: 6px 0; }
+
+/* ---------- groups ---------- */
+.group { margin-top: 34px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 14px; }
+.group-head h2 { font: 700 1.6rem/1.1 var(--display); margin: 0; }
+.group-head .en { color: var(--muted); font-size: .82rem; }
+.group-head .count { margin-left: auto; font: 600 .8rem/1 var(--body); color: var(--muted); border: 1px solid var(--border); border-radius: 99px; padding: 5px 9px; background: var(--surface); }
+.group-head .count.full { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+.group-intro { margin: -4px 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--border-strong); font-size: .9rem; }
+.group-intro p { margin: 0; }
+.group-intro p + p { margin-top: 6px; }
+.dlc-badge { font: 700 .68rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 6px; transform: translateY(-3px); }
+
+/* ---------- cards ---------- */
+.list { display: grid; gap: 14px; }
+.boss {
+  position: relative;
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px 14px 16px;
+  box-shadow: var(--shadow);
+  transition: opacity .3s, transform .3s, border-color .3s, background-color .3s;
+}
+.boss.leaving { opacity: 0; transform: translateY(-6px) scale(.99); }
+.boss.killed { border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); background: color-mix(in srgb, var(--surface) 88%, var(--gold-soft)); }
+.boss.killed .boss-name { color: var(--muted); }
+
+.portrait {
+  appearance: none; border: 1px solid var(--border-strong); padding: 0; margin: 0;
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; align-self: start;
+  border-radius: 10px; overflow: hidden; cursor: zoom-in; isolation: isolate;
+  background: radial-gradient(circle at 50% 35%, #2a2119, var(--frame) 70%);
+}
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portrait img.bg { object-fit: cover; filter: blur(16px) brightness(.45) saturate(1.15); transform: scale(1.25); z-index: -1; }
+.portrait img.fg { object-fit: contain; transition: transform .45s ease, filter .3s; }
+.portrait:hover img.fg { transform: scale(1.04); }
+.portrait .zoom { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: rgba(0, 0, 0, .55); color: #f3e6cf; font-size: 14px; }
+.portrait .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); font: 700 1.05rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: #f1cf7a; padding: 6px 12px 5px; border: 1.5px solid #f1cf7a; border-radius: 4px; background: rgba(10, 8, 5, .62); opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.boss.killed .portrait img.fg { filter: grayscale(.55) brightness(.75); }
+.boss.killed .portrait .stamp { opacity: 1; }
+.portrait.noimg { cursor: default; }
+.portrait.noimg img, .portrait.noimg .zoom { display: none; }
+.portrait.noimg::after { content: "нет фото"; position: absolute; inset: 0; display: grid; place-items: center; color: #a5978a; font-size: .8rem; }
+
+.boss-body { min-width: 0; }
+.boss-head { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
+.boss-title { min-width: 0; }
+.boss-num { font: 600 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); letter-spacing: .05em; }
+.boss-name { font: 700 1.55rem/1.1 var(--display); margin: 4px 0 2px; transition: color .3s; }
+.boss-en { color: var(--muted); font-size: .85rem; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.tag { font: 600 .7rem/1 var(--body); padding: 4px 8px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); background: var(--surface-2); }
+.tag.story { color: var(--text); }
+.tag.sotfs { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.tag.missable { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); background: var(--warn-soft); }
+
+.kill {
+  flex: none; appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 130px; padding: 10px 14px; border-radius: 11px;
+  border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font: 700 .88rem/1 var(--body);
+  transition: background-color .2s, border-color .2s, color .2s, transform .08s;
+}
+.kill:hover { border-color: var(--accent); }
+.kill:active { transform: scale(.97); }
+.kill .tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: inline-grid; place-items: center; transition: inherit; }
+.kill .tick svg { width: 12px; height: 12px; opacity: 0; stroke-width: 3; }
+.kill[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--accent-ink); }
+.kill[aria-pressed="true"] .tick { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--gold); }
+.kill[aria-pressed="true"] .tick svg { opacity: 1; }
+.kill.pop { animation: pop .35s ease-out; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+.meta { display: grid; gap: 6px; margin: 14px 0 0; }
+.meta .row { display: grid; grid-template-columns: 22px 104px 1fr; gap: 6px; align-items: baseline; }
+.meta .ico { color: var(--muted); transform: translateY(2px); }
+.meta .row.bonfire .ico { color: var(--accent); }
+.meta dt { color: var(--muted); font-size: .82rem; }
+.meta dd { margin: 0; }
+.meta .en { color: var(--muted); font-size: .8rem; }
+.meta .bonfire-name { font-weight: 700; color: var(--text); }
+
+details.route { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 8px; }
+details.route > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font: 700 .85rem/1 var(--body); color: var(--accent); padding: 6px 0; user-select: none; }
+details.route > summary::-webkit-details-marker { display: none; }
+details.route > summary .chev { transition: transform .2s; }
+details.route[open] > summary .chev { transform: rotate(90deg); }
+.route ol { margin: 6px 0 0; padding-left: 0; list-style: none; counter-reset: step; display: grid; gap: 7px; }
+.route ol li { counter-increment: step; position: relative; padding-left: 32px; }
+.route ol li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 .72rem/1 var(--body); color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.warn { margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--border)); color: var(--text); font-size: .9rem; display: flex; gap: 8px; }
+.warn .ico { color: var(--warn); transform: translateY(3px); }
+.note { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+.videos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vid { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font: 600 .82rem/1.2 var(--body); color: var(--text); border: 1px solid var(--border); background: var(--surface-2); border-radius: 9px; padding: 7px 10px; }
+.vid:hover { border-color: var(--accent); }
+.vid .play { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; background: #d6352b; color: #fff; }
+.vid .play svg { width: 9px; height: 9px; fill: currentColor; stroke: none; }
+.vid .len { color: var(--muted); font-weight: 500; }
+.vid.search-link { background: transparent; color: var(--muted); }
+
+/* ---------- lightbox ---------- */
+dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1000px); max-height: 92vh; color: #f3e6cf; overflow: visible; }
+dialog.lightbox::backdrop { background: rgba(6, 5, 4, .86); }
+dialog.lightbox figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+dialog.lightbox img { max-width: min(92vw, 1000px); max-height: 80vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); background: #0d0b09; }
+dialog.lightbox figcaption { font: 700 1.4rem/1.2 var(--display); text-align: center; }
+dialog.lightbox figcaption span { display: block; font: 500 .82rem/1.3 var(--body); color: #bfae95; margin-top: 2px; }
+dialog.lightbox .close { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #5a4a36; background: #1a1510; color: #f3e6cf; font-size: 20px; line-height: 1; cursor: pointer; }
+
+.empty { text-align: center; color: var(--muted); padding: 50px 0 10px; font: 600 1.2rem/1.3 var(--display); }
+footer { margin: 50px 0 40px; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--border); padding-top: 16px; }
+footer p { margin: 6px 0; }
+.btn-text { appearance: none; border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; padding: 0; }
+.btn-text:hover { color: var(--warn); }
+[hidden] { display: none !important; }
+
+@media (max-width: 680px) {
+  .hero { padding-top: 26px; }
+  .boss { grid-template-columns: 1fr; gap: 12px; padding: 12px 12px 12px; }
+  .portrait { aspect-ratio: 16 / 10; }
+  .boss-head { flex-direction: column; gap: 10px; }
+  .kill { width: 100%; }
+  .meta .row { grid-template-columns: 20px 1fr; }
+  .meta dt { grid-column: 2; margin-bottom: -4px; }
+  .meta dd { grid-column: 2; }
+  .seg button { padding: 9px 10px; }
+  dialog.lightbox .close { top: -44px; right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.2 1.1-3.5 2.2-4.6.3 1.6 1.1 2.5 2 2.8C11 9.5 11.2 6 12 3Z"/><path d="M10.2 16.5a1.9 1.9 0 0 0 3.6 0c0-1.2-.9-1.8-1.8-2.8-.9 1-1.8 1.6-1.8 2.8Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 19 4M16 7l2.5 2.5M14 9l2 2"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M3 21h18"/><circle cx="14.5" cy="12.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-5 2v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5-13-7.5Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero wrap">
+  <div class="eyebrow"><svg class="i"><use href="#i-flame"/></svg>Dark Souls II · Scholar of the First Sin</div>
+  <h1>Чек-лист боссов</h1>
+  <p class="sub">Все 41 босс основной игры и трёх DLC. Для каждого — как он выглядит, ближайший костёр (названия из русской локализации), как от него добежать до тумана и видео-пробежка. Без тактик — только дорога.</p>
+</header>
+
+<div class="bar" role="region" aria-label="Прогресс и фильтры">
+  <div class="wrap">
+    <div class="progress-line">
+      <div class="progress-count">Убито <span class="num" id="killedCount">0</span> из <span id="totalCount">41</span></div>
+      <div class="progress-split" id="splitCount"></div>
+    </div>
+    <div class="meter" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="41" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Показать">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="left" aria-pressed="false">Осталось</button>
+        <button type="button" data-filter="done" aria-pressed="false">Убитые</button>
+      </div>
+      <button type="button" class="chip" id="dlcToggle" aria-pressed="true"><span class="box" aria-hidden="true"></span>DLC</button>
+      <label class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Босс, локация или костёр…" autocomplete="off" aria-label="Поиск"></label>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Сменить тему"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <details class="callout" open>
+    <summary><svg class="i" style="color:var(--warn)"><use href="#i-alert"/></svg>Чтобы не пропустить ни одного<svg class="i chev"><use href="#i-down"/></svg></summary>
+    <ul>
+      <li><b>Алдия</b> (только SotFS) появится после Нашандры, только если <i>до боя с ней</i> ты убил <b>Вендрика</b> и поговорил с Алдией во всех трёх местах: у последнего зажжённого <b>Главного костра</b>, у костра <b>Вход в Склеп Нежити</b> и у костра <b>Вход в Храм</b> (Храм Дракона). Иначе — только в NG+.</li>
+      <li><b>Трон Желания</b> — последним. Если зайти туда с <b>Родом гиганта</b>, бои пойдут подряд: Защитник и Смотритель трона → Нашандра → (Алдия).</li>
+      <li>После Нашандры игра не заканчивается: возвращаешься в Маджулу и добиваешь остальных. NG+ включается только вручную у костра <b>Дальний Огонь</b>.</li>
+      <li><b>Преследователь</b>: если ты убил его раньше на каменной площадке у Главной Башни (туда его сбрасывает орёл), основного боя не будет — это засчитывается, просто отметь.</li>
+      <li>Ключи к DLC в SotFS лежат в мире — где именно, написано в начале каждого блока DLC.</li>
+      <li>Маршруты описаны для <b>Scholar of the First Sin</b>. В обычной версии враги стоят иначе, но дорога та же.</li>
+    </ul>
+  </details>
+
+  <div id="groups"></div>
+  <p class="empty" id="empty" hidden></p>
+
+  <footer>
+    <p>Прогресс сохраняется в этом браузере (localStorage). <button type="button" class="btn-text" id="reset">Сбросить все отметки</button></p>
+    <p>Названия костров, локаций, боссов и предметов — из русской <a href="https://darksouls.fandom.com/ru/wiki/Местонахождение_всех_костров_по_видеокаталогу_(Dark_Souls_II)" target="_blank" rel="noopener">Dark Souls вики</a>. Маршруты — по <a href="https://darksouls2.wiki.fextralife.com/Bosses" target="_blank" rel="noopener">Fextralife Wiki</a> и русской вики, сверены с несколькими прохождениями. Изображения боссов — <a href="https://darksouls.fandom.com/ru/wiki/Боссы_(Dark_Souls_II)" target="_blank" rel="noopener">Dark Souls Wiki (Fandom)</a>. Видео — авторы на YouTube (BloodOfTartaros, Domo3000, WikiGameGuides, Fungo и другие).</p>
+  </footer>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Изображение босса">
+  <button type="button" class="close" id="lightboxClose" aria-label="Закрыть">×</button>
+  <figure>
+    <img id="lightboxImg" alt="" referrerpolicy="no-referrer">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</dialog>
+
+<noscript><p class="wrap">Для чек-листа нужен JavaScript.</p></noscript>
+
+<script>
+const IMG_BASE = "https://static.wikia.nocookie.net/darksouls/images/";
+
+const GROUPS = [
+  { id: "forest", title: "Лес Павших Гигантов", en: "Forest of Fallen Giants" },
+  { id: "heide", title: "Огненная Башня Хейда", en: "Heide’s Tower of Flame · Cathedral of Blue" },
+  { id: "wharf", title: "Безлюдная Пристань", en: "No-man’s Wharf" },
+  { id: "bastille", title: "Забытая Крепость", en: "Lost Bastille · Belfry Luna · Sinners’ Rise",
+    intro: ["Сюда ведут два пути: корабль после Гибкого часового (костёр <b>Камеры Изгнанников</b>) или гнездо орла после Преследователя (костёр <b>Удаленная Башня</b>)."] },
+  { id: "copse", title: "Роща Охотника", en: "Huntsman’s Copse · Undead Purgatory",
+    intro: ["Вход из Маджулы: поговори с <b>Лисией из Линдельта</b> в Огненной Башне Хейда — она переедет к механизму ротонды в Маджуле и за 2000 душ откроет путь в Рощу."] },
+  { id: "peak", title: "Долина Жатвы и Земляной Пик", en: "Harvest Valley · Earthen Peak" },
+  { id: "keep", title: "Железная Цитадель", en: "Iron Keep",
+    intro: ["Вход — на лифте наверх с вершины Земляного Пика (после Миты)."] },
+  { id: "pit", title: "Могила Святых и Черная Расселина", en: "Grave of Saints · The Gutter · Black Gulch",
+    intro: ["Вход — Яма посреди Маджулы: спускайся вниз (лестницы продаёт <b>Лестничий Гиллиган</b>). Яма → Могила Святых → <b>Помойка</b> → Черная Расселина."] },
+  { id: "woods", title: "Темнолесье, Двери Фарроса, Тселдора", en: "Shaded Woods · Doors of Pharros · Brightstone Cove Tseldora" },
+  { id: "castle", title: "Замок Дранглик", en: "Drangleic Castle",
+    intro: ["Вход — через <b>Храм Зимы</b> из Темнолесья (ближайший костёр <b>Разрушенная Развилка</b>). Ворота открываются, когда у тебя есть 4 Великие души (Старый Железный Король, Забытая Грешница, Гниющий, Фрея) или большая Память душ. В замке двери-големы «кормят» душами."] },
+  { id: "amana", title: "Храм Аманы и Склеп Нежити", en: "Shrine of Amana · Undead Crypt",
+    intro: ["Вход — лифт вниз из Королевского прохода после Зеркального рыцаря; первый костёр — <b>Башня Молитвы</b>."] },
+  { id: "dragon", title: "Цитадель Алдии и Храм Дракона", en: "Aldia’s Keep · Dragon Aerie · Dragon Shrine" },
+  { id: "jeigh", title: "Память Джейта", en: "Memory of Jeigh" },
+  { id: "chasm", title: "Темная Бездна Былого", en: "Dark Chasm of Old" },
+  { id: "dlc1", title: "Crown of the Sunken King", en: "Шульва · Святилище дракона · Убежище дракона", dlc: true,
+    intro: ["<b>Вход:</b> нужен <b>Коготь дракона</b>. В SotFS: возьми <b>Забытый ключ</b> в Черной Расселине, вернись в Маджулу и спустись в Яму — лестница ведёт к «забытой» двери, за ней труп с Когтем дракона.",
+            "Дальше: зал Главного костра в Черной Расселине (после Гниющего) → осмотри обелиск → дверь, которую открывает Коготь → <b>Шульва, Священный город</b>."],
+    vids: [["9pZkt3GcKZI", "Как получить ключи DLC (SotFS)", "2:21"]] },
+  { id: "dlc2", title: "Crown of the Old Iron King", en: "Мглистая Башня · Железный проход", dlc: true,
+    intro: ["<b>Вход:</b> нужен <b>Тяжелый железный ключ</b>. В SotFS он на скелете в яме с огненными саламандрами в Лесу Павших Гигантов.",
+            "Дальше: зал Главного костра в Железной Цитадели (после Старого Железного Короля) → осмотри обелиск → вверх по лестнице, большие ворота открывает ключ → <b>Мглистая Башня</b>. Центральный костёр-хаб — <b>Вестибюль</b> (лифты рядом с ним включает <b>Расплавленный железный скипетр</b>).",
+            "<b>Ключ от Башни</b> (нужен двум боссам): на лифте от Вестибюля на уровень вниз, коридором налево в пепельное поле с тремя Железными воинами — ключ на теле, которое свисает с края обрыва."],
+    vids: [["9pZkt3GcKZI", "Как получить ключи DLC (SotFS)", "2:21"]] },
+  { id: "dlc3", title: "Crown of the Ivory King", en: "Ледяная Элеум Лойс · Холодные окраины", dlc: true,
+    intro: ["<b>Вход:</b> нужен <b>Замороженный цветок</b>. В SotFS — в Замке Дранглик: в зале со Стражами Руин первая правая дверь-голем → мимо сундука с тёмными стрелами → направо по лестнице наверх → труп с цветком.",
+            "Дальше: <b>Храм Зимы</b> (костёр <b>Разрушенная Развилка</b>) → осмотри сооружение → телепорт в <b>Ледяную Элеум Лойс</b>, первый костёр — <b>Внешняя стена</b>."],
+    vids: [["9pZkt3GcKZI", "Как получить ключи DLC (SotFS)", "2:21"], ["itPeVbqSI2c", "Как начать Ivory King", "1:20"]] },
+  { id: "throne", title: "Трон Желания — финал", en: "Throne of Want",
+    intro: ["Иди сюда последним. С <b>Родом гиганта</b> все финальные бои идут подряд, так что сначала добей остальных и проверь условия для Алдии."] },
+];
+
+const BOSSES = [
+  // ---------- Лес Павших Гигантов ----------
+  { id: "last-giant", group: "forest", story: true,
+    ru: "Последний гигант", en: "The Last Giant",
+    img: "4/48/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9_%D0%93%D0%B8%D0%B3%D0%BD%D0%B0%D1%82_%28%D0%B1%D0%BE%D1%81%D1%81%29.png/revision/latest?cb=20140413183018&path-prefix=ru",
+    loc: "Лес Павших Гигантов", locEn: "Forest of Fallen Giants",
+    bonfire: "Главная Башня", bonfireEn: "Cardinal Tower",
+    needs: "Один раз открыть дверь-шорткат у подножия лестницы (шаг 2).",
+    route: [
+      "От костра спустись по деревянной лестнице вниз.",
+      "Дверь справа (если встать лицом к лестнице) — шорткат. В первый раз она заперта: пройди через туман слева от лестницы, через укрепление с солдатами к следующему туману (рядом с ним двое полых с пиками) — за ним лифт и эта дверь. Открой её.",
+      "Дальше всегда: дверь → лифт вниз в пещеру → по коридору к туману. Обязательно убить только солдата у самого тумана."
+    ],
+    vids: [["BTA9s0xdVZM", "Пробежка от костра (SotFS)", "1:21"]] },
+
+  { id: "pursuer", group: "forest", story: false,
+    ru: "Преследователь", en: "The Pursuer",
+    img: "6/6c/%D0%9F%D1%80%D0%B5%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C.png/revision/latest?cb=20140330160113&path-prefix=ru",
+    loc: "Лес Павших Гигантов", locEn: "Forest of Fallen Giants",
+    bonfire: "Главная Башня", bonfireEn: "Cardinal Tower",
+    needs: "<b>Солдатский ключ</b> — выпадает с Последнего гиганта.",
+    route: [
+      "Спустись по лестнице и пройди через дверь-шорткат к Последнему гиганту, но не к лифту, а прямо.",
+      "Выйди наружу и поверни направо — дверь, которую открывает <b>Солдатский ключ</b>.",
+      "За ней несколько лестничных пролётов наверх (двое солдат у бывшего тумана и лучник наверху справа — пробегай) — туман к боссу."
+    ],
+    note: "Если ты уже убил его на каменной площадке у Главной Башни (туда его сбрасывает орёл), этого боя не будет — засчитано. В SotFS он ещё несколько раз встречается как мини-босс (Междумирье, Забытая Крепость, Железная Цитадель) — для чек-листа не нужно. После боя гнездо орла наверху переносит в Забытую Крепость.",
+    vids: [["Q4MZ9qyrfdY", "Пробежка от костра (SotFS)", "0:50"]] },
+
+  // ---------- Огненная Башня Хейда ----------
+  { id: "dragonrider", group: "heide", story: true,
+    ru: "Драконий всадник", en: "Dragonrider",
+    img: "9/95/%D0%94%D1%80%D0%B0%D0%BA%D0%BE%D0%BD%D0%B8%D0%B9_%D0%92%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA.png/revision/latest?cb=20140418060435&path-prefix=ru",
+    loc: "Огненная Башня Хейда", locEn: "Heide’s Tower of Flame",
+    bonfire: "Руины Хейда", bonfireEn: "Heide’s Ruin",
+    where: "Вход из Маджулы — туннелем вдоль обрыва. Сразу после разрушенного моста — справа на обрыве, внизу лестницы.",
+    route: [
+      "От костра иди вперёд мимо трёх <b>Старых рыцарей</b> (после третьего откроется рычаг, расширяющий арену, — необязательно).",
+      "В башне, где ещё трое рыцарей, поверни направо.",
+      "Спустись по лестнице — туман на круглой площадке (рядом с ним рыцарь с большим мечом)."
+    ],
+    note: "Рыцари медленные, их можно оббегать; опаснее всего те, что с булавами.",
+    vids: [["DwqlC01-KM0", "Пробежка от костра (SotFS)", "0:56"]] },
+
+  { id: "old-dragonslayer", group: "heide", story: false,
+    ru: "Древний Драконоборец", en: "Old Dragonslayer",
+    img: "a/af/SotFS_Ornstein.jpg/revision/latest?cb=20150429032549",
+    loc: "Собор Лазурного Пути", locEn: "Cathedral of Blue",
+    bonfire: "Руины Хейда", bonfireEn: "Heide’s Ruin",
+    needs: "Один раз: убить дракона на площадке перед мостом (в SotFS — <b>Дракон-страж</b>, не возрождается) и дёрнуть рычаг — мост к собору опустится навсегда. В обычной версии вместо дракона — рыцари на площадке.",
+    route: [
+      "От костра иди как к Драконьему всаднику, но на развилке у башни — налево (направо — Драконий всадник).",
+      "Вверх по лестнице мимо <b>Старых рыцарей</b> к площадке, где сидел дракон (там же <b>Рыцарь Хейда</b> с копьём).",
+      "На площадке — механизм с рычагом, который опускает мост к <b>Собору Лазурного Пути</b>.",
+      "Перейди мост — туман на входе в собор."
+    ],
+    note: "После боя справа в туннеле — костёр <b>Синий собор</b>.",
+    vids: [["tOlF9eTX7JU", "Пробежка от костра (SotFS)", "1:12"]] },
+
+  // ---------- Безлюдная Пристань ----------
+  { id: "flexile-sentry", group: "wharf", story: false,
+    ru: "Гибкий часовой", en: "Flexile Sentry",
+    img: "a/a1/%D0%93%D0%B8%D0%B1%D0%BA%D0%B8%D0%B9_%D1%87%D0%B0%D1%81%D0%BE%D0%B2%D0%BE%D0%B9.png/revision/latest?cb=20161108221723&path-prefix=ru",
+    loc: "Безлюдная Пристань", locEn: "No-man’s Wharf",
+    bonfire: "Невидимая Тропа к Хейду", bonfireEn: "Unseen Path to Heide",
+    where: "В самом начале локации. Вход из Огненной Башни Хейда: от костра Огненная Башня (после Драконьего всадника) — на лифте вниз и по затопленному коридору к пролому в стене.",
+    needs: "Один раз: наверху пристани дёрнуть рычаг колокола (или попасть в колокол стрелой) — корабль-призрак причалит; и опустить мостик-шорткат от правого настила к кораблю.",
+    route: [
+      "От костра спускайся по пристани к причалу (зажги факелы — в темноте легко заблудиться и нарваться на засаду).",
+      "Через опущенный мостик-шорткат — прямо к кораблю.",
+      "На корабле иди к корме: в маленькую дверь и вниз по лестнице — туман в трюме. Тюремщика и моряка над входом можно пробежать."
+    ],
+    vids: [["GEd7qazmAcc", "Пробежка от костра (SotFS)", "1:36"]] },
+
+  // ---------- Забытая Крепость ----------
+  { id: "ruin-sentinels", group: "bastille", story: false,
+    ru: "Стражи Руин", en: "Ruin Sentinels",
+    img: "2/2b/SotFS_Sentinel.jpg/revision/latest?cb=20150501111908",
+    loc: "Забытая Крепость", locEn: "Lost Bastille",
+    bonfire: "Удаленная Башня", bonfireEn: "The Tower Apart",
+    needs: "SotFS: <b>Ароматная ветвь былого</b> — оживить окаменевшего полого, который закрывает дверь в здание с камерами (один раз).",
+    route: [
+      "От костра выходи на мост и иди до конца (дыру обходи слева, через платформу).",
+      "Открой дверь в другую башню и выйди из неё налево; по разрушенной ограде — к платформе с двумя <b>Королевскими мечниками</b>.",
+      "Перейди мост к двери, которую закрывал окаменевший полый. Внутри куча мечников — сразу беги прямо, по лестнице вниз, потом наверх.",
+      "Из камеры — направо до тумана."
+    ],
+    note: "Не дёргай рычаг в коридоре перед туманом — он выпускает ещё мечников. Открой внизу дверь-шорткат: дальше пробежка обходит толпу. Можно и от костра <b>Камеры Изгнанников</b>: наверх, по мосту до конца, вниз по лестнице, налево в проход (решётка с рычагом) и по лестнице — выйдешь к той же платформе.",
+    vids: [["XX8GiQWq-iM", "Пробежка от костра (SotFS)", "1:13"], ["lmG5BDk7aKY", "Дверь-шорткат", "0:35"]] },
+
+  { id: "belfry-gargoyles", group: "bastille", story: false,
+    ru: "Горгульи с башни", en: "Belfry Gargoyles",
+    img: "8/8c/%D0%93%D0%BE%D1%80%D0%B3%D1%83%D0%BB%D1%8C%D0%B8_%D1%81_%D0%B1%D0%B0%D1%88%D0%BD%D0%B8.png/revision/latest?cb=20161203111635&path-prefix=ru",
+    loc: "Башня Луны", locEn: "Belfry Luna",
+    bonfire: "Жилище Слуг", bonfireEn: "Servants’ Quarters",
+    where: "Появляется после Стражей Руин: с их арены маленькой дверью, через скрытые стены и коридор с камерами.",
+    needs: "<b>Ключ-камень Фарроса</b> — один раз, чтобы открыть проход.",
+    route: [
+      "От костра спустись по лестнице в маленькую комнату под ним (в SotFS тут выскакивает <b>Преследователь</b>-мини-босс).",
+      "Вставь <b>Ключ-камень Фарроса</b> в <b>Механизм Фарроса</b> — исчезнет иллюзорная стена; через неё и по мосту — в <b>Башню Луны</b>.",
+      "Поднимайся по башне; на 3-м этаже туман закрыт решёткой.",
+      "По лестнице на стене — ещё выше, к колоколу: позвони (рычаг) — решётка откроется, возвращайся к туману."
+    ],
+    note: "Здесь часто вторгаются игроки ковенанта колокольни — играй офлайн, если мешает. После босса появится костёр <b>Верхний Вал</b>.",
+    vids: [["0UWRKbq5v_M", "Как добраться до Башни Луны", "2:47"]] },
+
+  { id: "lost-sinner", group: "bastille", story: true,
+    ru: "Забытая Грешница", en: "Lost Sinner",
+    img: "f/f9/SotFS_LostSinner.jpg/revision/latest?cb=20150430060113",
+    loc: "Холм Грешников", locEn: "Sinners’ Rise",
+    bonfire: "Салтфорт", bonfireEn: "The Saltfort",
+    where: "Из Забытой Крепости по длинному мосту у <b>Камеры Стрэйда</b> (арку на мост открывает рычаг в комнате под костром) → туман → по лестнице наверх к костру.",
+    route: [
+      "От костра спустись по лестнице и ступенькам; мечника у костра обходи, держась зубцов у лестницы.",
+      "Обойди здание до сломанной лестницы и зайди внутрь — в центре комнаты лифт вниз.",
+      "Внизу затопленные камеры (в SotFS тут бродит <b>Гибкий часовой</b>): беги правым проходом и по лестнице наверх (левой или правой); взрывающихся полых на нижних ступенях бей быстро.",
+      "Решётку на пути к туману поднимает механизм на нижнем уровне, справа от центральной двери, — один раз. Дальше прямо к туману."
+    ],
+    note: "<b>Ключ от подземелий</b> открывает верхние камеры и камеры с маслом по бокам от входа на арену — необязательно.",
+    vids: [["ZzlWCF5sX1s", "Пробежка от костра (SotFS)", "2:41"]] },
+
+  // ---------- Роща Охотника ----------
+  { id: "executioners-chariot", group: "copse", story: false,
+    ru: "Колесница палача", en: "Executioner’s Chariot",
+    img: "f/fc/Executioner%27s_Chariot.png/revision/latest?cb=20140910034750",
+    loc: "Чистилище Нежити", locEn: "Undead Purgatory",
+    bonfire: "Подход к Мосту", bonfireEn: "Bridge Approach",
+    where: "После дома с полыми разбойниками — в нише стены.",
+    needs: "Один раз — убить враждебного фантома (большой меч и щит), который ждёт на мосту. Дальше его не будет.",
+    route: [
+      "От костра иди к длинному мосту, ведущему в <b>Чистилище Нежити</b> (на подходе палач и полые — их можно пробежать).",
+      "Перейди мост — в его конце туман."
+    ],
+    note: "Одна из самых неприятных пробежек в игре — во втором видео есть шорткат. После босса — костёр <b>Чистилище Нежити</b>.",
+    vids: [["dcL_LXo7hpE", "Пробежка от костра (SotFS)", "2:38"], ["5e-ot_Xekko", "Шорткат", "1:10"]] },
+
+  { id: "skeleton-lords", group: "copse", story: true,
+    ru: "Повелители скелетов", en: "Skeleton Lords",
+    img: "a/a8/%D0%9F%D0%BE%D0%B2%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D0%B8_%D1%81%D0%BA%D0%B5%D0%BB%D0%B5%D1%82%D0%BE%D0%B2.png/revision/latest?cb=20161117084737&path-prefix=ru",
+    loc: "Роща Охотника", locEn: "Huntsman’s Copse",
+    bonfire: "Тюрьма Нежити", bonfireEn: "Undead Lockaway",
+    where: "В тюремной камере за длинным мостом (мост опускает рычаг в дальней хижине наверху). Камеру открывает <b>Ключ от тюрьмы нежити</b>, рядом сидит <b>Крейтон Скиталец</b>.",
+    needs: "Один раз — открыть ворота на правой тропе (рычаг в пещере у водопада).",
+    route: [
+      "От костра вернись через мост к развилке.",
+      "Иди нижней тропой, мимо разбойников вниз.",
+      "Прямо — завал из камней: поверни направо и иди по тропе за водопадом.",
+      "Лестница слева ведёт к туману."
+    ],
+    vids: [["EaH1cmEKulY", "Пробежка от костра (SotFS)", "1:04"]] },
+
+  // ---------- Долина Жатвы / Земляной Пик ----------
+  { id: "covetous-demon", group: "peak", story: true,
+    ru: "Алчный демон", en: "Covetous Demon",
+    img: "1/16/Avid_Demon.jpg/revision/latest?cb=20140508133924&path-prefix=ru",
+    loc: "Земляной Пик", locEn: "Earthen Peak",
+    bonfire: "Шахты", bonfireEn: "The Mines",
+    where: "От первого костра <b>Ядовитый Бассейн</b>: направо и вниз, на другую сторону, по правой стороне на вторую лестницу, рычаг — в туннеле сразу направо.",
+    route: [
+      "От костра выйди из шахт в долину и иди по основному пути: ядовитые ямы → деревянный мост → лестница под лопастью мельницы.",
+      "Мимо статуи Солнца — по пандусу вниз к дверям <b>Земляного Пика</b>.",
+      "Внутри по лестнице наверх мимо ядовитого бассейна — туман."
+    ],
+    note: "После босса — костёр <b>Нижний Земляной Пик</b>.",
+    vids: [["wJGFPlG11DU", "Пробежка от костра (SotFS)", "1:45"]] },
+
+  { id: "mytha", group: "peak", story: true,
+    ru: "Мита, Губительная королева", en: "Mytha, the Baneful Queen",
+    img: "2/2b/%D0%9C%D0%B8%D1%82%D0%B0_%D0%93%D1%83%D0%B1%D0%B8%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0.png/revision/latest?cb=20140430053033&path-prefix=ru",
+    loc: "Земляной Пик", locEn: "Earthen Peak",
+    bonfire: "Верхний Земляной Пик", bonfireEn: "Upper Earthen Peak",
+    where: "За иллюзорной стеной справа на балконе с ядовитыми кувшинами — прямо над входом к боссу.",
+    route: [
+      "От костра выйди на лестницу и спустись вниз (на лестнице двое хранителей могил и ползуны).",
+      "Поднимись по лестнице к туману — он под комнатой с костром."
+    ],
+    vids: [["JA7lLme6O_k", "Пробежка от костра (SotFS)", "0:54"]] },
+
+  // ---------- Железная Цитадель ----------
+  { id: "smelter-demon", group: "keep", story: false,
+    ru: "Демон из Плавильни", en: "Smelter Demon",
+    img: "7/7a/%D0%94%D0%B5%D0%BC%D0%BE%D0%BD_%D0%B8%D0%B7_%D0%9F%D0%BB%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D0%B8.png/revision/latest?cb=20161119154052&path-prefix=ru",
+    loc: "Железная Цитадель", locEn: "Iron Keep",
+    bonfire: "Начало моста", bonfireEn: "Threshold Bridge",
+    where: "Слева от входа в локацию, по лестнице вниз.",
+    needs: "Один раз — опустить обе половины среднего моста над лавой (рычаги внизу, у лавы).",
+    route: [
+      "От костра перейди мост (на нём рыцарь) и через железные двери — в Цитадель.",
+      "По лестнице наверх — в зал плавильни.",
+      "По среднему мосту над лавой — на другую сторону; туман слева."
+    ],
+    note: "После босса — костёр <b>Зал Стального Очага</b>.",
+    vids: [["nieBx0j1mQE", "Пробежка от костра (SotFS)", "1:28"], ["K9MWGfGrfBQ", "Шорткат", "0:57"]] },
+
+  { id: "old-iron-king", group: "keep", story: true,
+    ru: "Старый Железный Король", en: "Old Iron King",
+    img: "7/7a/%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9_%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%B9_%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8C.jpg/revision/latest?cb=20160907201341&path-prefix=ru",
+    loc: "Железная Цитадель", locEn: "Iron Keep",
+    bonfire: "Идол Эйгила", bonfireEn: "Eygil’s Idol",
+    where: "В комнате с шипами и огненными быками (после коридора с двумя Броненосцами) — лестница слева от выхода у шипов, наверх и ещё по одной лестнице.",
+    route: [
+      "У костра — рычаг, который выключает огненные головы быков: дёрни.",
+      "Спустись по лестнице вниз и иди в проход справа от лестницы, по ступенькам вниз.",
+      "По пандусу вниз к каменной лестнице — туман видно впереди."
+    ],
+    vids: [["HdYDPxPLZCY", "Самый короткий путь (SotFS)", "2:24"], ["XL0djqrmHzM", "Как найти костёр Идол Эйгила", "4:11"]] },
+
+  // ---------- Могила Святых / Черная Расселина ----------
+  { id: "royal-rat-vanguard", group: "pit", story: false,
+    ru: "Боец крысиной гвардии", en: "Royal Rat Vanguard",
+    img: "e/e9/%D0%91%D0%BE%D0%B5%D1%86_%D0%BA%D1%80%D1%8B%D1%81%D0%B8%D0%BD%D0%BE%D0%B9_%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B8%D0%B8.png/revision/latest?cb=20161117084552&path-prefix=ru",
+    loc: "Могила Святых", locEn: "Grave of Saints",
+    bonfire: "Вход в Гробницу", bonfireEn: "Grave Entrance",
+    where: "От первого костра <b>Место упокоения Харвала</b>: по тропе с полыми заключёнными и крысами, по лестнице наверх и дальше в сторону, противоположную механизмам Фарроса.",
+    route: [
+      "Туман к боссу — прямо у костра."
+    ],
+    note: "Босс опциональный: его можно пропустить вместе с Могилой Святых, если спрыгнуть на дно ямы.",
+    vids: [["n7wLGtNIE6A", "Костры Могилы Святых", "1:56"]] },
+
+  { id: "rotten", group: "pit", story: true,
+    ru: "Гниющий", en: "The Rotten",
+    img: "b/bf/%D0%93%D0%BD%D0%B8%D1%8E%D1%89%D0%B8%D0%B9.png/revision/latest?cb=20140415055347&path-prefix=ru",
+    loc: "Черная Расселина", locEn: "Black Gulch",
+    bonfire: "Тайный Зал", bonfireEn: "Hidden Chamber",
+    where: "От <b>Входа в Черную Расселину</b> — вперёд, держась края обрыва справа; после двух червей открытое пространство, дальше узкая тропа к пещере.",
+    needs: "SotFS: вход в пещеру с костром закрывает каменная статуя — оживи её <b>Ароматной ветвью былого</b>.",
+    route: [
+      "От костра выходи из пещеры.",
+      "Разбей урну, закрывающую шорткат: он ведёт прямо в конец большого зала в обход большинства ядовитых статуй.",
+      "Туман — в конце зала."
+    ],
+    vids: [["SDDoxwZojjQ", "Близкий костёр к Гниющему", "0:45"], ["jSuy1KRY3rY", "Как найти Тайный Зал", "2:42"]] },
+
+  // ---------- Темнолесье / Двери Фарроса / Тселдора ----------
+  { id: "najka", group: "woods", story: true,
+    ru: "Скорпион Нажка", en: "Scorpioness Najka",
+    img: "a/a9/%D0%A1%D0%BA%D0%BE%D1%80%D0%BF%D0%B8%D0%BE%D0%BD_%D0%9D%D0%B0%D0%B6%D0%BA%D0%B0.png/revision/latest?cb=20140508182926&path-prefix=ru",
+    loc: "Темнолесье", locEn: "Shaded Woods",
+    bonfire: "Темные Руины", bonfireEn: "Shaded Ruins",
+    where: "От <b>Разрушенной Развилки</b> — направо в туманный лес, держась левой стороны, до подъёма по лестнице; костёр дальше.",
+    route: [
+      "От костра пройди руины и поверни направо на тропу.",
+      "Проход между двумя башнями (в одной — винтовая лестница), мимо львиных воинов и проклятых кувшинов.",
+      "Справа от огромного василиска, под большой аркой, — пандус вниз к туману."
+    ],
+    note: "После Нажки открываются <b>Двери Фарроса</b>.",
+    vids: [["gApIhct62ro", "Как найти Нажку", "5:21"], ["gmohOQIUQd8", "От Разрушенной Развилки до босса", "3:04"]] },
+
+  { id: "royal-rat-authority", group: "woods", story: false,
+    ru: "Командир крысиной гвардии", en: "Royal Rat Authority",
+    img: "4/4f/%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B8%D1%80_%D0%BA%D1%80%D1%8B%D1%81%D0%B8%D0%BD%D0%BE%D0%B9_%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B8%D0%B8.png/revision/latest?cb=20161119150102&path-prefix=ru",
+    loc: "Двери Фарроса", locEn: "Doors of Pharros",
+    bonfire: "Конец Испытания", bonfireEn: "Ordeal’s End",
+    where: "От <b>Пристанища Гирма</b> (под каменной лестницей в начале) — по основному пути по лестнице на второй уровень; на полпути слева комната с костром.",
+    route: [
+      "Туман к боссу — в той же комнате, что и костёр."
+    ],
+    note: "Соло-зона: кооператива нет.",
+    vids: [["NVgiB1CCxjc", "Костёр Конец Испытания и босс", "1:06"]] },
+
+  { id: "prowling-magus", group: "woods", story: true,
+    ru: "Странствующий маг и прихожане", en: "Prowling Magus and Congregation",
+    img: "b/bd/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BC%D0%B0%D0%B3_%D0%B8_%D0%BF%D1%80%D0%B8%D1%85%D0%BE%D0%B6%D0%B0%D0%BD%D0%B5.png/revision/latest?cb=20161119152355&path-prefix=ru",
+    loc: "Бухта Брайтстоун-Тселдора", locEn: "Brightstone Cove Tseldora",
+    bonfire: "Лагерь Королевской Армии", bonfireEn: "Royal Army Campsite",
+    where: "В самом начале локации, сразу после Дверей Фарроса.",
+    route: [
+      "От костра — направо к краю обрыва и по лестнице вниз.",
+      "По тропе мимо ловушек с валунами — к большим дверям.",
+      "Комната с пауками → железная дверь прямо → туман."
+    ],
+    note: "После босса в проходе справа — костёр <b>Порог Часовни</b>.",
+    vids: [["6Fs1t_r-ABg", "Как добраться до босса", "3:25"], ["1eLtWX-NNro", "От Дверей Фарроса до босса", "4:21"]] },
+
+  { id: "freja", group: "woods", story: true,
+    ru: "Фрея, Возлюбленная Герцога", en: "The Duke’s Dear Freja",
+    img: "b/ba/%D0%A4%D1%80%D0%B5%D1%8F%2C_%D0%92%D0%BE%D0%B7%D0%BB%D1%8E%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%93%D0%B5%D1%80%D1%86%D0%BE%D0%B3%D0%B0.png/revision/latest?cb=20161119152829&path-prefix=ru",
+    loc: "Бухта Брайтстоун-Тселдора", locEn: "Brightstone Cove Tseldora",
+    bonfire: "Бухта Брайтстоун – Нижний уровень", bonfireEn: "Lower Brightstone Cove",
+    where: "От <b>Порога Часовни</b>: по лестнице вниз, через комнату, где с потолка падают 4 паука; убей полого мага и аккуратно спрыгни на уступ справа (в SotFS второй верёвки нет); дальше комната с двумя магами и лестница вниз.",
+    route: [
+      "От костра выйди к большой песчаной яме (там маги).",
+      "Через двери — в большой двор, дальше через арку на мост с шипами.",
+      "В здании — дверь слева и лестница наверх в логово Фреи (паутина, пауки на потолке).",
+      "Большой туман — в этой комнате."
+    ],
+    vids: [["vsYQOc_TLmU", "Пробежка к Фрее", "1:20"], ["aR8bdIsCikM", "Путь от Порога Часовни", "1:14"]] },
+
+  // ---------- Замок Дранглик ----------
+  { id: "twin-dragonriders", group: "castle", story: true,
+    ru: "Два Драконьих всадника", en: "Twin Dragonriders",
+    img: "c/c5/%D0%94%D0%B2%D0%B0_%D0%94%D1%80%D0%B0%D0%BA%D0%BE%D0%BD%D1%8C%D0%B8%D1%85_%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0.png/revision/latest?cb=20161203112751&path-prefix=ru",
+    loc: "Замок Дранглик", locEn: "Drangleic Castle",
+    bonfire: "Забытый Зал", bonfireEn: "Forgotten Chamber",
+    where: "После портрета королевы (рядом с ним быстро копится проклятие!) — по лестнице до второй площадки, сразу слева лестница вниз; иллюзорная стена за углом.",
+    route: [
+      "От костра — обратно по лестнице наверх.",
+      "Иди к залу, в конце которого стоит королева <b>Нашандра</b> (можно поговорить).",
+      "Выход сбоку зала — туман к боссу."
+    ],
+    vids: [["GOYTgJj3IIQ", "Путь по замку к боссу", "2:22"]] },
+
+  { id: "looking-glass-knight", group: "castle", story: true,
+    ru: "Зеркальный рыцарь", en: "Looking Glass Knight",
+    img: "f/f9/%D0%97%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%80%D1%8B%D1%86%D0%B0%D1%80%D1%8C.png/revision/latest?cb=20161203112518&path-prefix=ru",
+    loc: "Королевский проход", locEn: "King’s Passage",
+    bonfire: "Замок Дранглик - Центр", bonfireEn: "Central Castle Drangleic",
+    where: "Появляется сразу после Двух Драконьих всадников.",
+    needs: "<b>Ключ от королевского прохода</b> — в комнате с сундуками наверху (лифт от костра).",
+    route: [
+      "От костра — на лифте наверх, забери ключ в комнате с сундуками (один раз).",
+      "На лифте вниз — открой ключом большие двери.",
+      "По коридору с каменными рыцарями — туман в конце (рядом знаки призыва)."
+    ],
+    vids: [["48bznefApVY", "От Центра замка до босса", "4:46"]] },
+
+  // ---------- Храм Аманы / Склеп Нежити ----------
+  { id: "demon-of-song", group: "amana", story: true,
+    ru: "Демон песни", en: "Demon of Song",
+    img: "a/ae/DARK_SOULS%E2%84%A2_II_Scholar_of_the_First_Sin_20151030124005.jpg/revision/latest?cb=20151030125355&path-prefix=ru",
+    loc: "Храм Аманы", locEn: "Shrine of Amana",
+    bonfire: "Место упокоения Роя", bonfireEn: "Rhoy’s Resting Place",
+    where: "Во второй пещере — с существами, чей туман ломает снаряжение.",
+    route: [
+      "От костра иди к выходу из пещеры и дальше вниз через воду.",
+      "Большого кислотного жука на пути — убей или обеги.",
+      "По тропе с колоннами — к туману, не останавливаясь из-за магов (может вторгнуться NPC)."
+    ],
+    note: "После босса — костёр <b>Холм мертвых</b> (в SotFS путь к нему закрывает статуя — нужна <b>Ароматная ветвь былого</b>).",
+    vids: [["t_MauIX3Z24", "Пробежка от костра", "0:35"]] },
+
+  { id: "velstadt", group: "amana", story: true,
+    ru: "Вельстадт, королевский защитник", en: "Velstadt, the Royal Aegis",
+    img: "f/f5/Bf276d6bcf75f4ac1c98562c4c838b38.jpg/revision/latest?cb=20171225165350&path-prefix=ru",
+    loc: "Склеп Нежити", locEn: "Undead Crypt",
+    bonfire: "Канава Нежити", bonfireEn: "Undead Ditch",
+    where: "После первой стены тумана — в конце зала слева.",
+    route: [
+      "От костра — через залы со статуями и надгробиями (полые вылезают из земли; статуи с колокольчиками призывают новых — разбивай).",
+      "Засада из двух имперских рыцарей, за ними — комната с <b>Механизмом Фарроса</b>.",
+      "Коридор под лестницей: колокол, двое королевских рыцарей и <b>Драконий всадник</b> (не возрождается).",
+      "Туман — в конце коридора."
+    ],
+    vids: [["IhugXOBLDxo", "Пробежка от костра", "0:47"], ["SQCuPCRD9DA", "Локация и шорткат", "1:50"]] },
+
+  { id: "vendrick", group: "amana", story: false, missable: true,
+    ru: "Вендрик", en: "Vendrick",
+    img: "c/c1/SotFS_Vendrick.jpg/revision/latest?cb=20150503065103",
+    loc: "Склеп Нежити", locEn: "Undead Crypt",
+    bonfire: "Канава Нежити", bonfireEn: "Undead Ditch",
+    needs: "Убит Вельстадт.",
+    route: [
+      "Пробежка — как к Вельстадту.",
+      "С арены Вельстадта — проход прямо в покои короля.",
+      "Вендрик мирный: бой начнётся, когда ударишь его (вход закроется туманом)."
+    ],
+    warn: "Для боя с Алдией (SotFS) Вендрика нужно убить <b>до</b> Нашандры.",
+    note: "В этой комнате на трупе — <b>Королевское кольцо</b>: открывает королевские двери (Цитадель Алдии, Неизвестное Место, Трон Желания).",
+    vids: [["eWlaUsSvMLA", "Как дойти до Вендрика", "4:01"]] },
+
+  // ---------- Цитадель Алдии / Храм Дракона ----------
+  { id: "guardian-dragon", group: "dragon", story: true,
+    ru: "Дракон-Страж", en: "Guardian Dragon",
+    img: "c/cd/Guardian_Dragon.png/revision/latest?cb=20150504115259&path-prefix=ru",
+    loc: "Цитадель Алдии", locEn: "Aldia’s Keep",
+    bonfire: "Место Проведения Ритуала", bonfireEn: "Ritual Site",
+    access: "Королевские двери в Темнолесье — открывает надетое <b>Королевское кольцо</b>. Первый костёр — <b>Передний Сад</b> (в деревянной хижине).",
+    where: "После комнаты с бронзовым драконом — длинный коридор с монстрами в клетках; вдоль левой стены до первой двери в комнату со стеллажами; по лестнице вниз к комнате с собаками — между пролётами слева иллюзорная стена.",
+    route: [
+      "От костра спустись по лестнице вниз (мимо кислотного бассейна).",
+      "Налево вдоль коридора; огр в клетке перегораживает путь.",
+      "В первый раз заманивай огра к железным дверям — он их выломает; следующий огр проламывает ещё одну стену.",
+      "Через пролом — к туману."
+    ],
+    vids: [["NQ77XCGotlg", "Цитадель Алдии и Дракон-Страж", "2:16"]] },
+
+  { id: "ancient-dragon", group: "dragon", story: false,
+    ru: "Древний Дракон", en: "Ancient Dragon",
+    img: "c/c2/%D0%94%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D0%B9_%D0%94%D1%80%D0%B0%D0%BA%D0%BE%D0%BD.png/revision/latest?cb=20161117085739&path-prefix=ru",
+    loc: "Храм Дракона", locEn: "Dragon Shrine",
+    bonfire: "Вход в Храм", bonfireEn: "Shrine Entrance",
+    access: "После Дракона-Стража — на лифте в <b>Гнездо Дракона</b> (костёр в пещере у Изумрудного Вестника), дальше по мостам к Храму.",
+    where: "В домике слева от лестницы, сразу после моста из Гнезда Дракона.",
+    route: [
+      "От костра — вверх по лестнице (Драконьи рыцари мирные, пока их не атаковать).",
+      "Через деревянные двери — длинная лестница с девятью рыцарями: атакует только верхний посередине.",
+      "Наверху — открытая площадка с Древним Драконом."
+    ],
+    warn: "Сначала поговори — получишь <b>Сердце пепельного тумана</b> (нужно для Повелителя гигантов и Сэра Алонна). Бой начнётся, если атаковать. Напал до разговора — Сердце выпадет из него.",
+    vids: [["8GnxBs1mpLo", "Пробежка: обычная версия и SotFS", "1:07"]] },
+
+  // ---------- Память Джейта ----------
+  { id: "giant-lord", group: "jeigh", story: true,
+    ru: "Повелитель гигантов", en: "Giant Lord",
+    img: "c/cb/%D0%9F%D0%BE%D0%B2%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_%D0%B3%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%D0%BE%D0%B2.png/revision/latest?cb=20161117084800&path-prefix=ru",
+    loc: "Память Джейта", locEn: "Memory of Jeigh",
+    bonfire: "Неизвестное Место", bonfireEn: "The Place Unbeknownst",
+    where: "Лес Павших Гигантов. От <b>Главной Башни</b> — по лестнице вниз, мостик направо, дверь <b>Солдатского ключа</b>; в проходе слева <b>Королевская дверь</b> — за ней костёр и покоящийся гигант.",
+    needs: "<b>Солдатский ключ</b>, надетое <b>Королевское кольцо</b>, <b>Сердце пепельного тумана</b>.",
+    route: [
+      "Взаимодействуй с гигантом у костра — попадёшь в <b>Память Джейта</b>.",
+      "Прямо и налево — на крепостную стену.",
+      "Беги по стене до дальнего конца (два великана-воина, по стене бьют снаряды) — туман в конце стены."
+    ],
+    note: "С него падает <b>Род гиганта</b> — нужен для Нашандры.",
+    vids: [["FLGyb4YaI6c", "Как добраться до Повелителя гигантов", "1:26"], ["oj7q7cyM9xQ", "Где Память Джейта", "3:44"]] },
+
+  // ---------- Темная Бездна Былого ----------
+  { id: "darklurker", group: "chasm", story: false,
+    ru: "Прячущийся во тьме", en: "Darklurker",
+    img: "8/8e/%D0%9F%D1%80%D1%8F%D1%87%D1%83%D1%89%D0%B8%D0%B9%D1%81%D1%8F_%D0%B2%D0%BE_%D1%82%D1%8C%D0%BC%D0%B5.png/revision/latest?cb=20161203110618&path-prefix=ru",
+    loc: "Темная Бездна Былого", locEn: "Dark Chasm of Old",
+    bonfire: "Темные Руины / Тайный Зал / Замок Дранглик - Нижн. Уровень", bonfireEn: "три входа — от любого",
+    needs: "Ковенант <b>Пилигримы Тьмы</b>; <b>Человеческие фигурки</b> (одна за вход); огонь для чаш (<b>Огненная бабочка</b> или пиромантия); <b>Забытый ключ</b> — для Грандала в Черной Расселине.",
+    route: [
+      "Найди <b>Грандала, идущего во Тьме</b> в трёх местах. <b>Темнолесье</b> — от Темных Руин: под землёй, в пещере с василисками (провал в полу разрушенного здания, перед пандусом к Нажке). <b>Черная Расселина</b> — от Тайного Зала: каменные двери <b>Забытого ключа</b>, уступ над пещерой с двумя великанами. <b>Замок Дранглик</b> — от костра Замок Дранглик - Нижн. Уровень: туннель под замком.",
+      "В третий раз он предложит вступить в ковенант — соглашайся.",
+      "Отдай ему <b>Человеческую фигурку</b> — откроет портал в Бездну. В каждой из трёх Бездн: убей врагов, зажги чашу, дойди до конца и выйди.",
+      "Когда пройдены все три — прыгай в пропасть с чёрным туманом в конце Бездны: попадёшь на арену босса."
+    ],
+    note: "Пока в твоём мире есть фантомы-захватчики Бездны, выход закрыт.",
+    vids: [["ctv2yKDXHRc", "Ковенант и путь к боссу", "5:15"], ["W3ZtjaBXOeI", "Где Darklurker", "5:39"]] },
+
+  // ---------- DLC: Crown of the Sunken King ----------
+  { id: "elana", group: "dlc1", dlc: "Sunken King",
+    ru: "Скверная королева Элана", en: "Elana, the Squalid Queen",
+    img: "b/be/%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0_%D0%AD%D0%BB%D0%B0%D0%BD%D0%B0.png/revision/latest?cb=20140831065256&path-prefix=ru",
+    loc: "Убежище дракона", locEn: "Dragon’s Rest",
+    bonfire: "Центр святилища", bonfireEn: "Sanctum Interior",
+    where: "За иллюзорной стеной на спуске к боссу — в переулке перед лестницей, рядом с провалом на большую площадку с двумя рыцарями.",
+    route: [
+      "От костра выйди и поверни направо, иди прямо до сломанного моста слева.",
+      "Спрыгни, дальше по ступенькам вниз и ещё раз вниз.",
+      "Ещё раз вниз — и с разбега прыжок на площадку слева.",
+      "Спускайся дальше, пока не появится надпись «Убежище дракона», — туман Эланы."
+    ],
+    vids: [["fR1dtgfx03Q", "Костёр перед Эланой", "0:47"], ["RVQkCIcXu70", "Гайд по DLC Sunken King", "11:06"]] },
+
+  { id: "sinh", group: "dlc1", dlc: "Sunken King",
+    ru: "Син, Дремлющий дракон", en: "Sinh, the Slumbering Dragon",
+    img: "e/e5/SotFS_Sinh.jpg/revision/latest?cb=20150501013518",
+    loc: "Убежище дракона", locEn: "Dragon’s Rest",
+    bonfire: "Нижний предел святилища", bonfireEn: "Sanctum Nadir",
+    where: "Открывается после Эланы — стена с драконом отъезжает.",
+    route: [
+      "От костра — меньший туман прямо рядом, за ним большая арена."
+    ],
+    vids: [["RVQkCIcXu70", "Гайд по DLC Sunken King", "11:06"]] },
+
+  { id: "graverobber", group: "dlc1", dlc: "Sunken King",
+    ru: "Варг, Церах и Разорительница Гробниц", en: "Graverobber, Varg & Cerah",
+    img: "3/39/%D0%92%D0%B0%D1%80%D0%B3%2C_%D0%A6%D0%B5%D1%80%D0%B0%D1%85_%D0%B8_%D0%A0%D0%B0%D0%B7%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0_%D0%93%D1%80%D0%BE%D0%B1%D0%BD%D0%B8%D1%86.png/revision/latest?cb=20161001184046&path-prefix=ru",
+    loc: "Пещера мертвых", locEn: "Cave of the Dead",
+    bonfire: "Комната жрицы", bonfireEn: "Priestess’ Chamber",
+    where: "Дверь слева у входа в Святилище дракона (открывает ключ) → лестница наверх → мост → костёр. Перед ним вторгается <b>Бальдр Каменный Щит</b>.",
+    needs: "<b>Ключ от Вечного святилища</b> — в Святилище дракона, в комнате с тремя невидимыми рыцарями (разбей статуи в стенах, чтобы их стало видно).",
+    route: [
+      "От костра — в пещеру; в конце коридора туман в Пещеру мертвых.",
+      "Спрыгни с уступа, потом в комнату с тремя солдатами и окаменевшими статуями.",
+      "Прыгай во вторую дыру справа (ближайшую к выходу из комнаты).",
+      "Ещё одна комната (статуи, червь, трое солдат) — дальше туман к боссу."
+    ],
+    vids: [["mGEGC9fwW7w", "Как добраться до Пещеры мертвых", "4:22"]] },
+
+  // ---------- DLC: Crown of the Old Iron King ----------
+  { id: "fume-knight", group: "dlc2", dlc: "Old Iron King",
+    ru: "Дымный рыцарь", en: "Fume Knight",
+    img: "4/4b/%D0%94%D1%8B%D0%BC%D0%BD%D1%8B%D0%B9_%D1%80%D1%8B%D1%86%D0%B0%D1%80%D1%8C.jpg/revision/latest?cb=20170225113725&path-prefix=ru",
+    loc: "Мглистая Башня", locEn: "Brume Tower",
+    bonfire: "Нижний этаж", bonfireEn: "Lowermost Floor",
+    where: "От <b>Вестибюля</b>: на лифте вниз, ещё на одном лифте вниз, спрыгивай в проёмы (осторожно с латаным полом), мимо Железных воинов; рычаг открывает большие металлические двери; направо мимо двух воинов — костёр.",
+    route: [
+      "Туман — прямо рядом с костром (костёр справа от тумана, если встать к нему лицом)."
+    ],
+    vids: [["-Mm-B1p4-u8", "Шорткат к Дымному рыцарю (SotFS)", "3:19"], ["SLMQZF8cDLg", "Гайд по DLC Old Iron King", "12:17"]] },
+
+  { id: "sir-alonne", group: "dlc2", dlc: "Old Iron King",
+    ru: "Сэр Алонн", en: "Sir Alonne",
+    img: "3/3c/SotFS_Alonne.jpg/revision/latest?cb=20150502155238",
+    loc: "Память старого железного короля", locEn: "Memory of the Old Iron King",
+    bonfire: "Трон Плавильни", bonfireEn: "Smelter Throne",
+    where: "От <b>Вестибюля</b> — на лифте наверх, потом ещё на одном; слева дверь (<b>Ключ от Башни</b>); ещё лифт наверх и направо, комнаты с захватчиками; справа светящаяся статуя — костёр рядом.",
+    needs: "<b>Ключ от Башни</b>, <b>Сердце пепельного тумана</b>, убит <b>Дымный рыцарь</b>.",
+    route: [
+      "Осмотри доспехи Алонна на постаменте у костра — попадёшь в воспоминание.",
+      "Через проход — большой зал с рыцарями Алонна и саламандрами; в его конце прыгай в проём.",
+      "Ещё один зал — проход в конце, по коридору вниз — туман."
+    ],
+    vids: [["1KxVWgP2jMU", "Самый простой путь к Алонну", "0:57"]] },
+
+  { id: "aged-smelter", group: "dlc2", dlc: "Old Iron King",
+    ru: "Старый Демон из Плавильни", en: "Aged (Blue) Smelter Demon",
+    img: "c/c0/%D0%94%D0%B5%D0%BC%D0%BE%D0%BD_%D0%9F%D0%BB%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D0%B8_%D1%81%D0%B8%D0%BD%D0%B8%D0%B9.png/revision/latest?cb=20140826132841&path-prefix=ru",
+    loc: "Железный проход", locEn: "Iron Passage",
+    bonfire: "Вход в железный коридор", bonfireEn: "Iron Hallway Entrance",
+    access: "От <b>Вестибюля</b> — на лифте вниз, <b>Ключ от Башни</b> на маленькой металлической двери, по двум лестницам вниз и на лифте вниз — Железный проход. Костёр сразу на входе.",
+    needs: "<b>Ключ от Башни</b>.",
+    route: [
+      "От костра спрыгни этажом ниже.",
+      "Рычаг открывает камеры (из них выйдут пепельные воины).",
+      "По тропе налево и в проём; дальше комнаты с колдуном, одержимыми доспехами и воинами.",
+      "Туман — в конце."
+    ],
+    vids: [["6uezwLZAsQ0", "Пробежка от костра", "1:03"]] },
+
+  // ---------- DLC: Crown of the Ivory King ----------
+  { id: "aava", group: "dlc3", dlc: "Ivory King",
+    ru: "Аава, питомец короля", en: "Aava, the King’s Pet",
+    img: "e/ed/%D0%90%D0%B0%D0%B2%D0%B0%2C_%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D1%8F_%282%29.png/revision/latest?cb=20140930061614&path-prefix=ru",
+    loc: "Ледяная Элеум Лойс", locEn: "Frozen Eleum Loyce",
+    bonfire: "Внешняя стена", bonfireEn: "Outer Wall",
+    needs: "Желательно сначала взять <b>Глаз жрицы</b> (огненный алтарь на основном пути за костром <b>Заброшенное жилище</b>) — без него Ааву почти не видно.",
+    route: [
+      "От костра — через мост к большим дверям (в первый раз навстречу дует буран).",
+      "За дверями — налево и вниз по лестнице.",
+      "Туман — сразу впереди."
+    ],
+    note: "После неё — по лестнице наверх к <b>Большому собору</b>.",
+    vids: [["5AECGYjx3YE", "К первому боссу", "1:17"], ["jqHOXWoyChI", "Глаз жрицы", "2:52"]] },
+
+  { id: "burnt-ivory-king", group: "dlc3", dlc: "Ivory King",
+    ru: "Сгоревший Король Слоновой Кости", en: "Burnt Ivory King",
+    img: "5/52/%D0%A1%D0%B3%D0%BE%D1%80%D0%B5%D0%B2%D1%88%D0%B8%D0%B9_%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8C_%D0%A1%D0%BB%D0%BE%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9_%D0%9A%D0%BE%D1%81%D1%82%D0%B8.png/revision/latest?cb=20140930090854&path-prefix=ru",
+    loc: "Предвечный Хаос", locEn: "The Old Chaos",
+    bonfire: "Большой собор", bonfireEn: "Grand Cathedral",
+    where: "Сразу на входе в собор (после Аавы).",
+    needs: "Убита Аава; поговорить с <b>Альсанной, немым оракулом</b> (в конце красной ковровой дорожки) и ответить «Да».",
+    route: [
+      "От костра — наверх по красной дорожке к Альсанне.",
+      "После согласия открывается путь — пройди дальше по собору и спрыгни в пролом в <b>Предвечный Хаос</b>.",
+      "Туман к боссу — внизу."
+    ],
+    vids: [["lA2_2nxymqg", "Гайд по DLC Ivory King", "11:37"]] },
+
+  { id: "lud-zallen", group: "dlc3", dlc: "Ivory King",
+    ru: "Луд и Заллен", en: "Lud and Zallen, the King’s Pets",
+    img: "9/98/%D0%9B%D1%83%D0%B4%2C_%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D1%8F.jpeg/revision/latest?cb=20141005035552&path-prefix=ru",
+    loc: "Холодные окраины", locEn: "Frigid Outskirts",
+    bonfire: "Зал изгнанников", bonfireEn: "Expulsion Chamber",
+    where: "От <b>Заброшенного жилища</b> — к воротам на Внешнюю стену; решётчатую дверь к костру открывает Ключ от гарнизона (перед ней полые рабочие и <b>Голем бастиона</b>).",
+    needs: "<b>Ключ от гарнизона</b> — становится доступен после Аавы и разговора с Альсанной (буран стихает).",
+    route: [
+      "Осмотри гроб рядом с костром — съедешь с обрыва в <b>Холодные окраины</b> (буран).",
+      "Иди от строения к строению (всего три), ориентируясь на солнце чуть справа; между ними — замёрзшие олени.",
+      "После третьего — направо в сторону большой ямы: короткая долина и тонкий ледяной мост.",
+      "Посреди моста — захватчик с копьём; туман на той стороне."
+    ],
+    note: "После боя луч света возвращает к костру у гроба.",
+    vids: [["8dXJbjzfJuQ", "Пробежка и бой (SotFS)", "9:40"]] },
+
+  // ---------- Трон Желания ----------
+  { id: "throne-watcher-defender", group: "throne", story: true,
+    ru: "Защитник трона и Смотритель трона", en: "Throne Watcher & Throne Defender",
+    img: "1/1a/%D0%97%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA_%D1%82%D1%80%D0%BE%D0%BD%D0%B0_%D0%B8_%D0%A1%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_%D1%82%D1%80%D0%BE%D0%BD%D0%B0.png/revision/latest?cb=20161117084653&path-prefix=ru",
+    loc: "Трон Желания", locEn: "Throne of Want",
+    bonfire: "Королевские Ворота", bonfireEn: "King’s Gate",
+    needs: "<b>Королевское кольцо</b> (надень, чтобы открыть двери).",
+    route: [
+      "Выйди из комнаты с костром и поверни налево к большим дверям.",
+      "Надетое <b>Королевское кольцо</b> открывает двери; дальше — <b>Изумрудный Вестник</b>.",
+      "По каменной тропе с факелами — к туману."
+    ],
+    warn: "Есть <b>Род гиганта</b>? Тогда сразу после этого боя начнётся Нашандра. Проще всего убить эту пару ещё до Повелителя гигантов.",
+    vids: [["DHx-RCqCZOs", "Где Трон Желания", "3:30"]] },
+
+  { id: "nashandra", group: "throne", story: true,
+    ru: "Нашандра", en: "Nashandra",
+    img: "b/b6/SotFS_Nashandra.jpg/revision/latest?cb=20150501011746",
+    loc: "Трон Желания", locEn: "Throne of Want",
+    bonfire: "Королевские Ворота", bonfireEn: "King’s Gate",
+    needs: "<b>Род гиганта</b> (с Повелителя гигантов) и побеждённые Защитник и Смотритель трона.",
+    route: [
+      "Тот же путь и тот же туман, что и к Защитнику и Смотрителю трона.",
+      "С <b>Родом гиганта</b> бой с ней начинается сразу после них (или при следующем входе на арену)."
+    ],
+    warn: "Перед боем проверь условия для Алдии (SotFS): Вендрик убит и три разговора с Алдией.",
+    note: "После неё игра продолжается: возвращаешься в Маджулу. NG+ — только вручную у <b>Дальнего Огня</b>.",
+    vids: [["DHx-RCqCZOs", "Где Трон Желания", "3:30"]] },
+
+  { id: "aldia", group: "throne", story: false, sotfs: true, missable: true,
+    ru: "Алдия, ученый Первородного Греха", en: "Aldia, Scholar of the First Sin",
+    img: "c/c8/%D0%90%D0%BB%D0%B4%D0%B8%D1%8F%2C_%D1%83%D1%87%D0%B5%D0%BD%D1%8B%D0%B9_%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D0%93%D1%80%D0%B5%D1%85%D0%B0.png/revision/latest?cb=20150205211005&path-prefix=ru",
+    loc: "Трон Желания", locEn: "Throne of Want",
+    bonfire: "Королевские Ворота", bonfireEn: "King’s Gate",
+    needs: "До боя с Нашандрой: поговорить с Алдией (до конца диалога) в трёх местах — у последнего зажжённого <b>Главного костра</b>, у костра <b>Вход в Склеп Нежити</b> и у костра <b>Вход в Храм</b> (Храм Дракона); убить <b>Вендрика</b>.",
+    route: [
+      "Выполни условия заранее.",
+      "Убей Нашандру — Алдия появится на той же арене сразу после неё."
+    ],
+    warn: "Можно пропустить! Если условия не выполнены до смерти Нашандры, в этом прохождении боя с Алдией не будет (только в NG+).",
+    vids: [["GkI5WkkVHXE", "Условия боя с Алдией", "3:35"]] },
+];
+
+/* ---------------- state ---------------- */
+const STORE_KEY = "ds2-boss-checklist:v1";
+const THEME_KEY = "ds2-boss-checklist:theme";
+const state = { killed: {}, filter: "all", dlc: true, q: "" };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    if (saved.killed && typeof saved.killed === "object") state.killed = saved.killed;
+    if (["all", "left", "done"].includes(saved.filter)) state.filter = saved.filter;
+    if (typeof saved.dlc === "boolean") state.dlc = saved.dlc;
+  }
+} catch (e) { /* хранилище недоступно */ }
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ killed: state.killed, filter: state.filter, dlc: state.dlc })); } catch (e) {}
+}
+
+/* ---------------- theme ---------------- */
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeToggle");
+function currentTheme() {
+  return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+function paintThemeIcon() {
+  const dark = currentTheme() === "dark";
+  themeBtn.innerHTML = '<svg class="i"><use href="#' + (dark ? "i-sun" : "i-moon") + '"/></svg>';
+  themeBtn.setAttribute("aria-label", dark ? "Светлая тема" : "Тёмная тема");
+}
+try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") root.dataset.theme = t; } catch (e) {}
+paintThemeIcon();
+themeBtn.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  paintThemeIcon();
+});
+
+/* ---------------- render ---------------- */
+const ytWatch = id => "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const imgFull = p => IMG_BASE + p;
+const imgThumb = p => IMG_BASE + p.replace("/revision/latest?", "/revision/latest/scale-to-width-down/420?");
+const icon = (name, cls) => '<svg class="i ' + (cls || "") + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+const norm = s => (s || "").toLowerCase().replace(/ё/g, "е").replace(/<[^>]+>/g, "");
+
+function videoLinks(vids, query) {
+  let html = "";
+  (vids || []).forEach(([id, label, len]) => {
+    html += '<a class="vid" href="' + ytWatch(id) + '" target="_blank" rel="noopener"><span class="play">' + icon("play") + '</span>' + label + (len ? ' <span class="len">' + len + '</span>' : "") + '</a>';
+  });
+  if (query) html += '<a class="vid search-link" href="' + ytSearch(query) + '" target="_blank" rel="noopener">' + icon("search") + 'Ещё на YouTube</a>';
+  return html;
+}
+
+function row(cls, ico, label, html) {
+  return '<div class="row ' + cls + '"><span class="ico">' + icon(ico) + '</span><dt>' + label + '</dt><dd>' + html + '</dd></div>';
+}
+
+function bossCard(b, n) {
+  const tags = [];
+  if (b.dlc) tags.push('<span class="tag">DLC · ' + b.dlc + '</span>');
+  else tags.push(b.story ? '<span class="tag story">сюжетный</span>' : '<span class="tag">опциональный</span>');
+  if (b.sotfs) tags.push('<span class="tag sotfs">только SotFS</span>');
+  if (b.missable) tags.push('<span class="tag missable">можно пропустить</span>');
+
+  let meta = row("", "pin", "Локация", b.loc + ' <span class="en">· ' + b.locEn + '</span>');
+  meta += row("bonfire", "flame", "Костёр", '<span class="bonfire-name">' + b.bonfire + '</span> <span class="en">· ' + b.bonfireEn + '</span>');
+  if (b.where) meta += row("", "map", "Где костёр", b.where);
+  if (b.access) meta += row("", "door", "Как попасть", b.access);
+  if (b.needs) meta += row("", "key", "Нужно", b.needs);
+
+  const steps = b.route.map(s => "<li>" + s + "</li>").join("");
+  const query = "Dark Souls 2 " + b.en + " location";
+
+  const el = document.createElement("article");
+  el.className = "boss";
+  el.id = b.id;
+  el.innerHTML =
+    '<button type="button" class="portrait" title="Нажми, чтобы увеличить" aria-label="Увеличить изображение: ' + b.ru + '">' +
+      '<img class="bg" src="' + imgThumb(b.img) + '" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+      '<img class="fg" src="' + imgThumb(b.img) + '" alt="Как выглядит босс: ' + b.ru + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+      '<span class="zoom" aria-hidden="true">' + icon("zoom") + '</span>' +
+      '<span class="stamp" aria-hidden="true">Победа</span>' +
+    '</button>' +
+    '<div class="boss-body">' +
+      '<div class="boss-head">' +
+        '<div class="boss-title">' +
+          '<div class="boss-num">#' + String(n).padStart(2, "0") + '</div>' +
+          '<h3 class="boss-name">' + b.ru + '</h3>' +
+          '<div class="boss-en">' + b.en + '</div>' +
+          '<div class="tags">' + tags.join("") + '</div>' +
+        '</div>' +
+        '<button type="button" class="kill" aria-pressed="false"><span class="tick">' + icon("check") + '</span><span class="kill-label">Не убит</span></button>' +
+      '</div>' +
+      '<dl class="meta">' + meta + '</dl>' +
+      '<details class="route" open>' +
+        '<summary>' + icon("chev", "chev") + 'Как добежать</summary>' +
+        '<ol>' + steps + '</ol>' +
+        (b.warn ? '<p class="warn"><span class="ico">' + icon("alert") + '</span><span>' + b.warn + '</span></p>' : "") +
+        (b.note ? '<p class="note">' + b.note + '</p>' : "") +
+        '<div class="videos">' + videoLinks(b.vids, query) + '</div>' +
+      '</details>' +
+    '</div>';
+
+  el._search = norm([b.ru, b.en, b.loc, b.locEn, b.bonfire, b.bonfireEn].join(" "));
+  el._boss = b;
+  const btn = el.querySelector(".kill");
+  btn.setAttribute("aria-label", "Отметить как убитого: " + b.ru);
+  btn.addEventListener("click", () => toggleKilled(b.id, el, btn));
+
+  const portrait = el.querySelector(".portrait");
+  const img = portrait.querySelector("img.fg");
+  img.addEventListener("error", () => { portrait.classList.add("noimg"); portrait.disabled = true; }, { once: true });
+  portrait.addEventListener("click", () => openLightbox(b));
+  return el;
+}
+
+/* ---------------- lightbox ---------------- */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCap = document.getElementById("lightboxCap");
+function openLightbox(b) {
+  lightboxImg.src = imgThumb(b.img);
+  lightboxImg.alt = "Как выглядит босс: " + b.ru;
+  const full = new Image();
+  full.referrerPolicy = "no-referrer";
+  full.onload = () => { if (lightbox.open && lightboxImg.alt.endsWith(b.ru)) lightboxImg.src = full.src; };
+  full.src = imgFull(b.img);
+  lightboxCap.innerHTML = b.ru + '<span>' + b.en + ' · ' + b.loc + '</span>';
+  if (typeof lightbox.showModal === "function") lightbox.showModal(); else window.open(imgFull(b.img), "_blank", "noopener");
+}
+document.getElementById("lightboxClose").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", e => { if (e.target === lightbox || e.target === lightboxImg) lightbox.close(); });
+
+const groupsEl = document.getElementById("groups");
+const cards = [];
+const groupEls = {};
+let n = 0;
+GROUPS.forEach(g => {
+  const bosses = BOSSES.filter(b => b.group === g.id);
+  if (!bosses.length) return;
+  const sec = document.createElement("section");
+  sec.className = "group";
+  sec.dataset.dlc = g.dlc ? "1" : "0";
+  let head = '<div class="group-head">' + (g.dlc ? '<span class="dlc-badge">DLC</span>' : "") +
+    '<h2>' + g.title + '</h2><span class="en">' + g.en + '</span><span class="count"></span></div>';
+  if (g.intro) {
+    head += '<div class="group-intro">' + g.intro.map(p => "<p>" + p + "</p>").join("") +
+      (g.vids ? '<div class="videos">' + videoLinks(g.vids) + '</div>' : "") + '</div>';
+  }
+  sec.innerHTML = head + '<div class="list"></div>';
+  const list = sec.querySelector(".list");
+  bosses.forEach(b => {
+    n += 1;
+    const card = bossCard(b, n);
+    cards.push(card);
+    list.appendChild(card);
+  });
+  groupEls[g.id] = { sec, bosses };
+  groupsEl.appendChild(sec);
+});
+
+/* ---------------- behaviour ---------------- */
+function paintCard(card, animate) {
+  const killed = !!state.killed[card.id];
+  const btn = card.querySelector(".kill");
+  card.classList.toggle("killed", killed);
+  btn.setAttribute("aria-pressed", killed ? "true" : "false");
+  btn.querySelector(".kill-label").textContent = killed ? "Убит" : "Не убит";
+  if (animate) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+}
+
+function toggleKilled(id, card, btn) {
+  if (state.killed[id]) delete state.killed[id]; else state.killed[id] = true;
+  save();
+  paintCard(card, true);
+  const details = card.querySelector("details.route");
+  details.open = !state.killed[id];
+  updateCounts();
+  if (!matches(card)) {
+    card.classList.add("leaving");
+    setTimeout(() => { card.classList.remove("leaving"); applyFilters(); }, 320);
+  }
+}
+
+function matches(card) {
+  const killed = !!state.killed[card.id];
+  if (state.filter === "left" && killed) return false;
+  if (state.filter === "done" && !killed) return false;
+  if (!state.dlc && card._boss.dlc) return false;
+  if (state.q && !card._search.includes(state.q)) return false;
+  return true;
+}
+
+function applyFilters() {
+  let visible = 0;
+  cards.forEach(c => { const ok = matches(c); c.hidden = !ok; if (ok) visible += 1; });
+  Object.values(groupEls).forEach(({ sec }) => {
+    sec.hidden = !Array.from(sec.querySelectorAll(".boss")).some(c => !c.hidden);
+  });
+  const empty = document.getElementById("empty");
+  if (visible === 0) {
+    empty.hidden = false;
+    empty.textContent = state.q ? "Ничего не найдено." :
+      state.filter === "left" ? "Все убиты. Ты — Монарх Дранглика." :
+      state.filter === "done" ? "Пока никто не убит." : "Ничего не найдено.";
+  } else empty.hidden = true;
+}
+
+function updateCounts() {
+  const total = BOSSES.length;
+  const base = BOSSES.filter(b => !b.dlc);
+  const dlc = BOSSES.filter(b => b.dlc);
+  const k = list => list.filter(b => state.killed[b.id]).length;
+  const killed = k(BOSSES);
+  document.getElementById("killedCount").textContent = killed;
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("splitCount").textContent = "Основная игра " + k(base) + "/" + base.length + " · DLC " + k(dlc) + "/" + dlc.length;
+  document.getElementById("meterFill").style.width = (killed / total * 100) + "%";
+  const meter = document.getElementById("meter");
+  meter.setAttribute("aria-valuenow", String(killed));
+  meter.setAttribute("aria-valuemax", String(total));
+  Object.values(groupEls).forEach(({ sec, bosses }) => {
+    const c = sec.querySelector(".count");
+    const kk = k(bosses);
+    c.textContent = kk + " / " + bosses.length;
+    c.classList.toggle("full", kk === bosses.length);
+  });
+}
+
+// фильтры
+document.querySelectorAll(".seg button").forEach(b => {
+  b.addEventListener("click", () => {
+    state.filter = b.dataset.filter;
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    save(); applyFilters();
+  });
+});
+// DLC
+const dlcBtn = document.getElementById("dlcToggle");
+dlcBtn.addEventListener("click", () => {
+  state.dlc = !state.dlc;
+  dlcBtn.setAttribute("aria-pressed", state.dlc ? "true" : "false");
+  save(); applyFilters();
+});
+// поиск
+document.getElementById("search").addEventListener("input", e => {
+  state.q = norm(e.target.value.trim());
+  applyFilters();
+});
+// сброс
+document.getElementById("reset").addEventListener("click", () => {
+  if (!Object.keys(state.killed).length) return;
+  if (!confirm("Сбросить все отметки «убит»? Это нельзя отменить.")) return;
+  state.killed = {};
+  save();
+  cards.forEach(c => { paintCard(c, false); c.querySelector("details.route").open = true; });
+  updateCounts(); applyFilters();
+});
+
+// начальная отрисовка
+document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.filter === state.filter ? "true" : "false"));
+dlcBtn.setAttribute("aria-pressed", state.dlc ? "true" : "false");
+cards.forEach(c => { paintCard(c, false); if (state.killed[c.id]) c.querySelector("details.route").open = false; });
+updateCounts();
+applyFilters();
+</script>
+</body>
+</html>
